@@ -34,3 +34,5 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# jobtrack-ai
+JobTrack AI is a full-stack web app that helps job seekers track applications in one place and use AI to improve their chances. The user pastes a job description (JD), the AI compares it with their resume, shows a match score and missing skills, and drafts a tailored cover letter. Applications are managed on a Kanban board.
