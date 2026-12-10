@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jobtrack — Your job search, in focus",
+  title: "JobTrack AI — Your job search, in focus",
   description:
-    "Keep every application organized and make room for the work that moves your career forward.",
+    "Track every application, get AI-powered job match insights, and stay on top of your job search.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
