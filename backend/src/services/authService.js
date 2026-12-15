@@ -10,7 +10,7 @@ export const createUser = async (userData) => {
   return user;
 };
 
-export const loginUser = async (email, password) => {
+export const loginAuthUser = async (email, password) => {
   const user = await User.findOne({ email }).select("+passwordHash");
   if (!user) return null;
 

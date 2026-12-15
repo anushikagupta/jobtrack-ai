@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { ToastContainer, toast } from "react-toastify";
+import { logoutUser } from "@/app/services/authService";
 import { DashboardDataProvider } from "./dashboard-data";
 
 const navigation = [
@@ -20,14 +21,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   async function handleLogout() {
     try {
-      const response = await fetch("/api/auth/logout", {
-        method: "POST",
-      });
-
-      if (!response.ok) {
-        throw new Error("Logout request failed.");
-      }
-
+      await logoutUser();
       toast.success("Logged out successfully.");
       router.replace("/login");
       router.refresh();

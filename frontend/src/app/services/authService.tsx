@@ -2,6 +2,11 @@ import axios from "axios";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+const authApi = axios.create({
+  baseURL: API_URL,
+  withCredentials: true,
+});
+
 export interface SignupData {
   name: string;
   email: string;
@@ -12,20 +17,21 @@ export interface loginData {
   password: string;
 }
 export const signupUser = async (data: SignupData) => {
-  const response = await axios.post(
-    `${API_URL}/api/auth/signup`,
-    data
-  );
+  const response = await authApi.post("/api/auth/signup", data);
 
   return response.data;
 };
 export const loginUser = async (data: loginData) => {
-  const response = await axios.post("/api/auth/login", data);
+  const response = await authApi.post("/api/auth/login", data);
 
   return response.data;
 };
-export const logoutUser = async () => {
-  const response = await axios.post("/auth/logout");
+export const getCurrentUser = async () => {
+  const { data } = await authApi.get("/api/auth/me");
+  return data;
+};
 
-  return response.data;
+export const logoutUser = async () => {
+  const { data } = await authApi.post("/api/auth/logout");
+  return data;
 };

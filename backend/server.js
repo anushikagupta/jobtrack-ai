@@ -4,7 +4,7 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
-import { userRoutes } from "./src/routes/authRoutes.js";
+import { authRoutes } from "./src/routes/authRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -21,7 +21,7 @@ app.use(cookieParser());
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
-userRoutes(app);
+authRoutes(app);
 
 mongoose
   .connect(process.env.MONGODB_URI)
