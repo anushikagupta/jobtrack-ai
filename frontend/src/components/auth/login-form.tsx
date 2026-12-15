@@ -47,9 +47,14 @@ export default function LoginForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email") ?? "");
-    const password = String(formData.get("password") ?? "");
+    const emailInput = event.currentTarget.elements.namedItem(
+      "email",
+    ) as HTMLInputElement;
+    const passwordInput = event.currentTarget.elements.namedItem(
+      "password",
+    ) as HTMLInputElement;
+    const email = emailInput.value;
+    const password = passwordInput.value;
     const nextErrors: LoginErrors = {
       email: validateEmail(email),
       password: validatePassword(password),
@@ -75,13 +80,16 @@ export default function LoginForm() {
         error={errors.email}
         label="Email address"
         name="email"
-        onBlur={(event) =>
-          setErrors((current) => ({
-            ...current,
-            email: validateEmail(event?.currentTarget?.value),
-          }))
-        }
-        onChange={() =>
+        onBlur={(event) => {
+          const input = event.currentTarget;
+          window.setTimeout(() => {
+            setErrors((current) => ({
+              ...current,
+              email: validateEmail(input.value),
+            }));
+          }, 0);
+        }}
+        onInput={() =>
           setErrors((current) => ({ ...current, email: undefined }))
         }
         placeholder="you@example.com"
@@ -144,13 +152,16 @@ export default function LoginForm() {
         label="Password"
         minLength={8}
         name="password"
-        onBlur={(event) =>
-          setErrors((current) => ({
-            ...current,
-            password: validatePassword(event?.currentTarget?.value),
-          }))
-        }
-        onChange={() =>
+        onBlur={(event) => {
+          const input = event.currentTarget;
+          window.setTimeout(() => {
+            setErrors((current) => ({
+              ...current,
+              password: validatePassword(input.value),
+            }));
+          }, 0);
+        }}
+        onInput={() =>
           setErrors((current) => ({ ...current, password: undefined }))
         }
         placeholder="Enter your password"

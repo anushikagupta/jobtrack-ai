@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import { logoutUser } from "@/app/services/authService";
 import { DashboardDataProvider } from "./dashboard-data";
@@ -18,10 +19,19 @@ const navigation = [
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   async function handleLogout() {
     try {
       await logoutUser();
+      await queryClient.cancelQueries({
+        queryKey: ["currentUser"],
+        exact: true,
+      });
+      queryClient.removeQueries({
+        queryKey: ["currentUser"],
+        exact: true,
+      });
       toast.success("Logged out successfully.");
       router.replace("/login");
       router.refresh();
@@ -68,7 +78,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             className="mt-auto rounded-lg px-2 py-2 text-xs text-indigo-100 transition hover:bg-white/10 hover:text-white sm:px-3 sm:text-sm"
             onClick={handleLogout}
             type="button"
-          >
+          > 
             Log out
           </button>
         </aside>

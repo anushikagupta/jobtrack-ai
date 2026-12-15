@@ -1,4 +1,3 @@
-import { ProfileLogoutButton } from "@/components/dashboard/profile-logout-button";
 
 export default function ProfilePage() {
   return (
@@ -41,17 +40,7 @@ export default function ProfilePage() {
           Save changes
         </button>
       </section>
-      <section className="mt-5 rounded-xl border border-red-100 bg-white p-4 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-800">Log out</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              End your current session on this device.
-            </p>
-          </div>
-          <ProfileLogoutButton />
-        </div>
-      </section>
+     
     </div>
   );
 }
