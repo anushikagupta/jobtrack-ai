@@ -1,5 +1,5 @@
-import { createUser, loginUser } from "../services/UserService.js";
-
+import { createUser, loginUser } from "../services/authService.js";
+import jwt from "jsonwebtoken"; 
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -37,17 +37,40 @@ export const LoginUser = async (req, res) => {
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
-
-    res
+    const token = jwt.sign(
+      { userId: "123", email },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+   return  res
       .status(200)
       .json({
         id: user._id,
         name: user.name,
         email: user.email,
+        success: true,
         message: "Login successful",
       });
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Something went wrong" });
   }
+};
+export const logoutUser = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
 };

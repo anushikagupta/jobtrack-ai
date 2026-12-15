@@ -1,10 +1,15 @@
-import { useId, type InputHTMLAttributes } from "react";
+import {
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+} from "react";
 
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & {
   id?: string;
   label: string;
   hint?: string;
   error?: string;
+  endAdornment?: ReactNode;
 };
 
 export function Input({
@@ -12,6 +17,7 @@ export function Input({
   label,
   hint,
   error,
+  endAdornment,
   className = "",
   "aria-describedby": ariaDescribedBy,
   ...props
@@ -34,13 +40,24 @@ export function Input({
       >
         {label}
       </label>
-      <input
-        className={`min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-purpleblue-500 focus:ring-4 focus:ring-purpleblue-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 ${className}`}
-        id={inputId}
-        aria-describedby={descriptionIds || undefined}
-        aria-invalid={error ? true : undefined}
-        {...props}
-      />
+      <div className="relative">
+        <input
+          className={`min-h-12 w-full rounded-xl border bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:ring-4 disabled:cursor-not-allowed disabled:bg-slate-50 ${
+            error
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/10"
+              : "border-slate-200 focus:border-purpleblue-500 focus:ring-purpleblue-500/10"
+          } ${endAdornment ? "pr-12" : ""} ${className}`}
+          id={inputId}
+          aria-describedby={descriptionIds || undefined}
+          aria-invalid={error ? true : undefined}
+          {...props}
+        />
+        {endAdornment && (
+          <div className="absolute inset-y-0 right-3 flex items-center">
+            {endAdornment}
+          </div>
+        )}
+      </div>
       {hint && (
         <p className="text-xs leading-5 text-slate-500" id={`${inputId}-hint`}>
           {hint}

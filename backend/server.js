@@ -4,11 +4,20 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
-import { userRoutes } from "./src/routes/UserRoutes.js";
+import { userRoutes } from "./src/routes/authRoutes.js";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
+  })
+);
 app.use(express.json());
-
+app.use(cookieParser());
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
