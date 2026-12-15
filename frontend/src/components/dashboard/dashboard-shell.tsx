@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
+import { ToastContainer, toast } from "react-toastify";
 import { DashboardDataProvider } from "./dashboard-data";
 
 const navigation = [
@@ -15,6 +16,26 @@ const navigation = [
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleLogout() {
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Logout request failed.");
+      }
+
+      toast.success("Logged out successfully.");
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+      toast.error("Unable to log out. Please try again.");
+    }
+  }
 
   return (
     <DashboardDataProvider>
@@ -49,9 +70,22 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
+          <button
+            className="mt-auto rounded-lg px-2 py-2 text-xs text-indigo-100 transition hover:bg-white/10 hover:text-white sm:px-3 sm:text-sm"
+            onClick={handleLogout}
+            type="button"
+          >
+            Log out
+          </button>
         </aside>
         <main className="min-w-0 flex-1 p-3 sm:p-5 lg:p-7">{children}</main>
       </div>
+      <ToastContainer
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        position="top-right"
+      />
     </DashboardDataProvider>
   );
 }
